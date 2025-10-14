@@ -3,6 +3,8 @@ services:
   ollama0:
     build: ./ollama
     container_name: ollama0
+    ports:
+      - "11434:11434"
     environment:
       - OLLAMA_USE_GPU=true
       - OLLAMA_GPU_LAYERS=auto
