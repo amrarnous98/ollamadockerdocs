@@ -12,7 +12,8 @@ services:
       - OLLAMA_ARABIC_MODEL=qwen3:30b
       - OLLAMA_NUM_PARALLEL=4
       - OLLAMA_MAX_QUEUE=60
-      - CUDA_VISIBLE_DEVICES=0 1 2 3
+      - OLLAMA_GPU_LAYERS=-1
+      - OLLAMA_NUM_GPU=4
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
