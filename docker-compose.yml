@@ -8,9 +8,9 @@ services:
       - OLLAMA_GPU_LAYERS=auto
       - OLLAMA_MODEL=qwen3:30b
       - OLLAMA_ARABIC_MODEL=qwen3:30b
-      - OLLAMA_NUM_PARALLEL=2
-      - OLLAMA_MAX_QUEUE=30
-      - CUDA_VISIBLE_DEVICES=0 
+      - OLLAMA_NUM_PARALLEL=4
+      - OLLAMA_MAX_QUEUE=60
+      - CUDA_VISIBLE_DEVICES=0 1 2 3
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
@@ -19,104 +19,13 @@ services:
         reservations:
           devices:
             - driver: nvidia
-              count: 1
+              count: 4
               capabilities: [gpu]
     networks:
       - ollama-net
-
-  # Ollama instance 1 (GPU 1)
-  ollama1:
-    build: ./ollama
-    container_name: ollama1
-    environment:
-      - OLLAMA_USE_GPU=true
-      - OLLAMA_GPU_LAYERS=auto
-      - OLLAMA_MODEL=qwen3:30b
-      - OLLAMA_ARABIC_MODEL=qwen3:30b
-      - OLLAMA_NUM_PARALLEL=2
-      - OLLAMA_MAX_QUEUE=30
-      - CUDA_VISIBLE_DEVICES=1
-    volumes:
-      - ollama_data:/root/.ollama
-    runtime: nvidia
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - ollama-net
-
-  # Ollama instance 2 (GPU 2)
-  ollama2:
-    build: ./ollama
-    container_name: ollama2
-    environment:
-      - OLLAMA_USE_GPU=true
-      - OLLAMA_GPU_LAYERS=auto
-      - OLLAMA_MODEL=qwen3:30b
-      - OLLAMA_ARABIC_MODEL=qwen3:30b
-      - OLLAMA_NUM_PARALLEL=2
-      - OLLAMA_MAX_QUEUE=30
-      - CUDA_VISIBLE_DEVICES=2
-    volumes:
-      - ollama_data:/root/.ollama
-    runtime: nvidia
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - ollama-net
-
-  # Ollama instance 3 (GPU 3)
-  ollama3:
-    build: ./ollama
-    container_name: ollama3
-    environment:
-      - OLLAMA_USE_GPU=true
-      - OLLAMA_GPU_LAYERS=auto
-      - OLLAMA_MODEL=qwen3:30b
-      - OLLAMA_ARABIC_MODEL=qwen3:30b
-      - OLLAMA_NUM_PARALLEL=2
-      - OLLAMA_MAX_QUEUE=30
-      - CUDA_VISIBLE_DEVICES=3
-    volumes:
-      - ollama_data:/root/.ollama
-    runtime: nvidia
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - ollama-net
-
-  # Nginx load balancer
-  ollama-lb:
-    image: nginx:stable-alpine3.21
-    container_name: ollama-lb
-    ports:
-      - "11434:11434"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    networks:
-      - ollama-net
-    depends_on:
-      - ollama0
-      - ollama1
-      - ollama2
-      - ollama3
-
 volumes:
   ollama_data:
 
 networks:
   ollama-net:
+    driver: bridge
