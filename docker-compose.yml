@@ -11,6 +11,7 @@ services:
       - OLLAMA_EXPERIMENT=${OLLAMA_EXPERIMENT}
       - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL}
       - OLLAMA_MAX_QUEUE=${OLLAMA_MAX_QUEUE}
+      - OLLAMA_USE_GPU=true
     volumes:
       # Persist Ollama models
       - ollama_data:/root/.ollama
