@@ -10,10 +10,14 @@ services:
       - OLLAMA_GPU_LAYERS=auto
       - OLLAMA_MODEL=qwen3:30b
       - OLLAMA_ARABIC_MODEL=qwen3:30b
-      - OLLAMA_NUM_PARALLEL=4
-      - OLLAMA_MAX_QUEUE=60
-      - OLLAMA_GPU_LAYERS=-1
-      - OLLAMA_NUM_GPU=4
+      - OLLAMA_NUM_PARALLEL=8          # Increase for better parallelization
+      - OLLAMA_MAX_QUEUE=120           # Increase queue size
+      - OLLAMA_GPU_LAYERS=-1           # Use all available GPU layers
+      - OLLAMA_NUM_GPU=4              # Explicitly set 4 GPUs
+      - OLLAMA_LOAD_TIMEOUT=300       # Increase load timeout
+      - OLLAMA_REQUEST_TIMEOUT=300    # Increase request timeout
+      - OLLAMA_PARALLEL_REQUESTS=8    # Allow more parallel requests
+      - OLLAMA_TENSOR_PARALLEL_SIZE=4 # Enable tensor parallelism across GPUs
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
