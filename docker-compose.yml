@@ -4,11 +4,13 @@ services:
     build: ./ollama
     container_name: cleverdocs_ollama
     ports:
-      - "11434:11434"
+      - "11434:443"
     environment:
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_ORIGINS=${OLLAMA_ORIGINS}
       - OLLAMA_EXPERIMENT=${OLLAMA_EXPERIMENT}
+      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL}
+      - OLLAMA_MAX_QUEUE=${OLLAMA_MAX_QUEUE}
     volumes:
       # Persist Ollama models
       - ollama_data:/root/.ollama
