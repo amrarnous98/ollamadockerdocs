@@ -3,7 +3,7 @@ version: "3.9"
 services:
   # Ollama instance 0 (GPU 0)
   ollama0:
-    image: ollama/ollama:cuda
+    image: ollama/ollama:latest
     container_name: ollama0
     environment:
       - OLLAMA_USE_GPU=true
@@ -29,7 +29,7 @@ services:
 
   # Ollama instance 1 (GPU 1)
   ollama1:
-    image: ollama/ollama:cuda
+    image: ollama/ollama:latest
     container_name: ollama1
     environment:
       - OLLAMA_USE_GPU=true
@@ -55,7 +55,7 @@ services:
 
   # Ollama instance 2 (GPU 2)
   ollama2:
-    image: ollama/ollama:cuda
+    image: ollama/ollama:latest
     container_name: ollama2
     environment:
       - OLLAMA_USE_GPU=true
@@ -81,7 +81,7 @@ services:
 
   # Ollama instance 3 (GPU 3)
   ollama3:
-    image: ollama/ollama:cuda
+    image: ollama/ollama:latest
     container_name: ollama3
     environment:
       - OLLAMA_USE_GPU=true
@@ -107,7 +107,7 @@ services:
 
   # Nginx load balancer
   ollama-lb:
-    image: nginx:stable
+    image: nginx:stable-alpine3.21
     container_name: ollama-lb
     ports:
       - "11434:11434"
