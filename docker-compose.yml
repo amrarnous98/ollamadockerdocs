@@ -1,48 +1,128 @@
+version: "3.9"
+
 services:
-  # Ollama AI Service
-  ollama:
-    build: ./ollama
-    container_name: cleverdocs_ollama
-    ports:
-      - "11434:11434"
+  # Ollama instance 0 (GPU 0)
+  ollama0:
+    image: ollama/ollama:cuda
+    container_name: ollama0
     environment:
-      - OLLAMA_HOST=0.0.0.0
-      - OLLAMA_ORIGINS=${OLLAMA_ORIGINS}
-      - OLLAMA_EXPERIMENT=${OLLAMA_EXPERIMENT}
-      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL}
-      - OLLAMA_MAX_QUEUE=${OLLAMA_MAX_QUEUE}
       - OLLAMA_USE_GPU=true
+      - OLLAMA_GPU_LAYERS=auto
+      - OLLAMA_MODEL=qwen3:30b
+      - OLLAMA_ARABIC_MODEL=qwen3:30b
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_MAX_QUEUE=30
     volumes:
-      # Persist Ollama models
       - ollama_data:/root/.ollama
-      # Mount logs directory
-      - ./logs/ollama:/var/log/ollama
-    networks:
-      - cleverdocs-network
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-    restart: unless-stopped
-    # GPU Support Configuration
+    runtime: nvidia
     deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
-              count: all
+              count: 1
               capabilities: [gpu]
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 300s  # Increased to allow time for model downloads
+    command: >
+      bash -c "export CUDA_VISIBLE_DEVICES=0 && ollama run"
+    networks:
+      - ollama-net
+
+  # Ollama instance 1 (GPU 1)
+  ollama1:
+    image: ollama/ollama:cuda
+    container_name: ollama1
+    environment:
+      - OLLAMA_USE_GPU=true
+      - OLLAMA_GPU_LAYERS=auto
+      - OLLAMA_MODEL=qwen3:30b
+      - OLLAMA_ARABIC_MODEL=qwen3:30b
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_MAX_QUEUE=30
+    volumes:
+      - ollama_data:/root/.ollama
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      bash -c "export CUDA_VISIBLE_DEVICES=1 && ollama run"
+    networks:
+      - ollama-net
+
+  # Ollama instance 2 (GPU 2)
+  ollama2:
+    image: ollama/ollama:cuda
+    container_name: ollama2
+    environment:
+      - OLLAMA_USE_GPU=true
+      - OLLAMA_GPU_LAYERS=auto
+      - OLLAMA_MODEL=qwen3:30b
+      - OLLAMA_ARABIC_MODEL=qwen3:30b
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_MAX_QUEUE=30
+    volumes:
+      - ollama_data:/root/.ollama
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      bash -c "export CUDA_VISIBLE_DEVICES=2 && ollama run"
+    networks:
+      - ollama-net
+
+  # Ollama instance 3 (GPU 3)
+  ollama3:
+    image: ollama/ollama:cuda
+    container_name: ollama3
+    environment:
+      - OLLAMA_USE_GPU=true
+      - OLLAMA_GPU_LAYERS=auto
+      - OLLAMA_MODEL=qwen3:30b
+      - OLLAMA_ARABIC_MODEL=qwen3:30b
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_MAX_QUEUE=30
+    volumes:
+      - ollama_data:/root/.ollama
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      bash -c "export CUDA_VISIBLE_DEVICES=3 && ollama run"
+    networks:
+      - ollama-net
+
+  # Nginx load balancer
+  ollama-lb:
+    image: nginx:stable
+    container_name: ollama-lb
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - ollama-net
+    depends_on:
+      - ollama0
+      - ollama1
+      - ollama2
+      - ollama3
+
 volumes:
   ollama_data:
-    driver: local
 
 networks:
-  cleverdocs-network:
-    driver: bridge
+  ollama-net:

@@ -1,5 +1,5 @@
 # Custom Ollama Docker image with automatic model downloading
-FROM ollama/ollama:rocm
+FROM ollama/ollama:cuda
 
 # Install required tools for the entrypoint script
 RUN apt-get update && apt-get install -y \
