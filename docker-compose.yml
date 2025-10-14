@@ -1,9 +1,7 @@
-version: "3.9"
-
 services:
   # Ollama instance 0 (GPU 0)
   ollama0:
-    image: ollama/ollama:latest
+    build: ./ollama
     container_name: ollama0
     environment:
       - OLLAMA_USE_GPU=true
@@ -12,6 +10,7 @@ services:
       - OLLAMA_ARABIC_MODEL=qwen3:30b
       - OLLAMA_NUM_PARALLEL=2
       - OLLAMA_MAX_QUEUE=30
+      - CUDA_VISIBLE_DEVICES=0 
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
@@ -22,14 +21,12 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    command: >
-      bash -c "export CUDA_VISIBLE_DEVICES=0 && ollama run"
     networks:
       - ollama-net
 
   # Ollama instance 1 (GPU 1)
   ollama1:
-    image: ollama/ollama:latest
+    build: ./ollama
     container_name: ollama1
     environment:
       - OLLAMA_USE_GPU=true
@@ -38,6 +35,7 @@ services:
       - OLLAMA_ARABIC_MODEL=qwen3:30b
       - OLLAMA_NUM_PARALLEL=2
       - OLLAMA_MAX_QUEUE=30
+      - CUDA_VISIBLE_DEVICES=1
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
@@ -48,14 +46,12 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    command: >
-      bash -c "export CUDA_VISIBLE_DEVICES=1 && ollama run"
     networks:
       - ollama-net
 
   # Ollama instance 2 (GPU 2)
   ollama2:
-    image: ollama/ollama:latest
+    build: ./ollama
     container_name: ollama2
     environment:
       - OLLAMA_USE_GPU=true
@@ -64,6 +60,7 @@ services:
       - OLLAMA_ARABIC_MODEL=qwen3:30b
       - OLLAMA_NUM_PARALLEL=2
       - OLLAMA_MAX_QUEUE=30
+      - CUDA_VISIBLE_DEVICES=2
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
@@ -74,14 +71,12 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    command: >
-      bash -c "export CUDA_VISIBLE_DEVICES=2 && ollama run"
     networks:
       - ollama-net
 
   # Ollama instance 3 (GPU 3)
   ollama3:
-    image: ollama/ollama:latest
+    build: ./ollama
     container_name: ollama3
     environment:
       - OLLAMA_USE_GPU=true
@@ -90,6 +85,7 @@ services:
       - OLLAMA_ARABIC_MODEL=qwen3:30b
       - OLLAMA_NUM_PARALLEL=2
       - OLLAMA_MAX_QUEUE=30
+      - CUDA_VISIBLE_DEVICES=3
     volumes:
       - ollama_data:/root/.ollama
     runtime: nvidia
@@ -100,8 +96,6 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    command: >
-      bash -c "export CUDA_VISIBLE_DEVICES=3 && ollama run"
     networks:
       - ollama-net
 
