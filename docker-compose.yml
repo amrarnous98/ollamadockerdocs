@@ -4,7 +4,7 @@ services:
     build: ./ollama
     container_name: cleverdocs_ollama
     ports:
-      - "11434:443"
+      - "11434:11434"
     environment:
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_ORIGINS=${OLLAMA_ORIGINS}
