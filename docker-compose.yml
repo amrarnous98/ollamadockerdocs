@@ -10,6 +10,7 @@ services:
       - OLLAMA_GPU_LAYERS=auto
       - OLLAMA_MODEL=qwen3:30b
       - OLLAMA_ARABIC_MODEL=qwen3:30b
+      - OLLAMA_KEEP_ALIVE=-1
       - OLLAMA_NUM_PARALLEL=8          # Increase for better parallelization
       - OLLAMA_MAX_QUEUE=120           # Increase queue size
       - OLLAMA_GPU_LAYERS=-1           # Use all available GPU layers
