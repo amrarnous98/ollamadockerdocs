@@ -60,7 +60,7 @@ download_model() {
 # Download all required models
 download_model "qwen2.5vl:32b"
 download_model "qwen2.5:14b-instruct"
-download_model "nomic-embed-text:v1.5"
+download_model "nomic-embed-text:latest"
 echo "✅ Model download process completed!"
 echo "📋 Available models:"
 ollama list
