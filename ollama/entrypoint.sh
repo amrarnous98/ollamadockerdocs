@@ -44,6 +44,7 @@ fi
 
 echo "📥 Downloading required models..."
 
+
 # Download models with error handling
 download_model() {
     model_name="$1"
